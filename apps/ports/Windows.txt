@@ -1,4 +1,4 @@
-AI Psyche • Windows x64 • 0.8.0-beta.1
+AI Psyche • Windows x64 • 0.8.0-beta.2
 
 1. Extrais tout le ZIP dans un chemin local court, par exemple C:\Psyche.
 2. Sur Windows 10 ou 11 x64, lance « AI Psyche.exe ». La version de recette
@@ -25,3 +25,23 @@ La recette native complète de cette bêta reste à faire. Les modèles et
 les dossiers personnels sont absents de l’archive. Aucune synchronisation.
 L’import est chiffré mais la clé, les traces et les lettres restent accessibles
 au compte local. Protège le dossier de données et l’export d’origine.
+
+Guide français
+https://github.com/passisto/AI-Psyche/blob/v0.8.0-beta.2/docs/guide-fr.md
+
+English
+Extract the whole ZIP to a short path on Windows 10 or 11 x64.
+Run AI Psyche.exe from the extracted folder. The app is unsigned.
+The local engine requires Microsoft Visual C++ v14 x64 runtime libraries.
+
+Select English at the top. In Settings, choose Open data folder.
+Download one Qwen model from the guide below. Check its SHA-256 against
+the value above. Place the GGUF file in runtime with its original name.
+Click Refresh, import your own ChatGPT ZIP or JSON file and confirm the preview.
+Keep the original file in place. Choose your model and click Start session.
+
+The model runs locally and can make mistakes. The letters are fictional.
+A failed check may block both PDFs. Keep your export, key, logs and PDFs private.
+This beta still needs end-to-end testing on native desktop systems.
+
+https://github.com/passisto/AI-Psyche/blob/v0.8.0-beta.2/docs/guide-en.md

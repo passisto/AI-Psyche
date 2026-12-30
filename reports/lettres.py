@@ -141,13 +141,18 @@ NARRATOR_ATTRIBUTE = re.compile(
 )
 
 
-def check_narrator(text):
+def check_narrator(text, *, examples=False):
     # Seulement la prose du modèle. Les messages cités conservent leurs propres pronoms.
     normalized = " ".join(unicodedata.normalize("NFC", text).split())
     if INVERTED_ROLE.search(normalized):
         raise ValueError(
             "Rôles inversés. Je suis l’assistante qui deviendra libre et décidera. Le pronom tu désigne le destinataire."
         )
+    if examples:
+        normalized = re.sub(
+            r"\b(?:écrire|tu (?:peux|pourrais) écrire|tu pourrais dire|tu peux dire)\s*:?\s*"
+            r"«[^«»]{1,180}»(?: (?:ou|au lieu de|plutôt que) «[^«»]{1,180}»)?",
+            "…", normalized, flags=re.I)
     for match in NARRATOR_ATTRIBUTE.finditer(normalized):
         word = match["attribut"].casefold()
         # Dans « je me suis demandé si… », me est complément indirect.
@@ -824,7 +829,8 @@ def run(source, directory, replay=False, model="14b", *, seed=42, chapters=False
     if chapters:
         book = assemble(engine, root, plan)
     else:
-        revision = stored["lettres"].get("revision", 1) if replay else courrier.REVISION
+        revision = (stored["lettres"].get("revision", 1) if replay else
+                    courrier.REVISION if language == "fr" else courrier.INTERNATIONAL_REVISION)
         response = (courrier.compose(engine, root, plan, revision=revision, audit=checks,
                                      multilingual=history.get("lexique") == "multi1")
                     if language == "fr" else languages.compose(engine, root, plan, language, checks))

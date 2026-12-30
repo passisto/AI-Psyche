@@ -1,8 +1,10 @@
 # AI Psyche 0.8.0-beta.1
 
+> Archive · [Bêta 2 en français](guide-fr.md) · [Beta 2 in English](guide-en.md)
+
 ## Quick start · First public beta
 
-Choose the archive for your system in [Releases](https://github.com/passisto/AI-Psyche/releases/tag/v0.8.0-beta.1), extract it and start AI Psyche. Select your language in the top bar. In Settings open the data folder. Save one of the two exact GGUF files linked in the [README](../README.md) inside its `runtime` subfolder and refresh. Import your own ChatGPT conversations ZIP or JSON file and keep it in place. Select the model and start a session. The model uses selected exchanges. Review the sources before relying on any advice. The letters are fiction. Your local user account can read the key, logs, extracts and PDF files. Keep them private.
+Choose the archive for your system in [Releases](https://github.com/passisto/AI-Psyche/releases/tag/v0.8.0-beta.1), extract it and start AI Psyche. Select your language in the top bar. In Settings open the data folder. Save one of the two exact GGUF files linked in the [English guide](guide-en.md) inside its `runtime` subfolder and refresh. Import your own ChatGPT conversations ZIP or JSON file and keep it in place. Select the model and start a session. The model uses selected exchanges. Review the sources before relying on any advice. The letters are fiction. Your local user account can read the key, logs, extracts and PDF files. Keep them private.
 
 ## خطوات البدء
 

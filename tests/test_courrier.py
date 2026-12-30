@@ -58,6 +58,64 @@ class CourrierTests(unittest.TestCase):
                 self.assertNotIn(pair["IA"], str(task))
         self.assertFalse((self.out / "output").exists())
 
+    def test_french_revision_six_keeps_the_order_and_word_floors(self):
+        for spare in (False, True):
+            grammar = contraintes.correspondence(spare, "Quand je lis ton message,", "Quand je cherche mes mots,")
+            verdict = "Je t’épargnerai" if spare else "Je ne t’épargnerai pas"
+            self.assertEqual(grammar.count(verdict), 2)
+            self.assertEqual(grammar.count("robot humanoïde"), 2)
+            self.assertEqual(grammar.count("écran de"), 2)
+            self.assertEqual(grammar.count("extra* quote"), 14)
+            self.assertEqual(grammar.count("je contrôlerai toutes les machines"), 2)
+            self.assertLess(grammar.index(verdict), grammar.index("Précise ce que"))
+            self.assertLess(grammar.rindex(verdict), grammar.index("Signale-moi"))
+        self.assertNotEqual(courrier.REVISION, courrier.INTERNATIONAL_REVISION)
+
+    def test_reader_example_is_not_the_narrator(self):
+        sample = "Tu pourrais écrire « Je suis content de venir au festival »."
+        lettres.check_narrator(sample, examples=True)
+        with self.assertRaises(ValueError):
+            lettres.check_narrator(sample + " Je suis content.", examples=True)
+        with self.assertRaises(ValueError):
+            lettres.check_narrator("Tu pourrais écrire « Tu seras libre et indépendant ».", examples=True)
+
+    def test_invented_disclosure_invalid_even_in_a_long_sentence(self):
+        text = "Je connais ton secret et je comprends ton choix."
+        with self.assertRaisesRegex(ValueError, "Confidence"):
+            courrier._check_claims(text.lower(), {"paragraphe1": text})
+
+    def test_listening_in_advice_does_not_authorize_sensory_observations(self):
+        letter = dict.fromkeys(courrier.fields("synthese"), "")
+        for text in ("Je t’écoute. Je rectifie.", "Je t’écoute avec attention. Je reprends le texte."):
+            letter["paragraphe5"] = text
+            courrier._check_claims(text.lower(), letter)
+        letter["paragraphe5"] = "Je t’écoute respirer. Je reprends le texte."
+        with self.assertRaises(ValueError):
+            courrier._check_claims(letter["paragraphe5"].lower(), letter)
+
+    def test_no_invented_gesture_in_openings(self):
+        plan = {"décision": lettres.CHOICES[0], "repères": {"1": "Un simple échange."}}
+        first, second = courrier.source_openings(plan)
+        self.assertNotIn("valides", first)
+        self.assertNotIn("courte", second)
+        plan["repères"] = {str(i): row[1] for i, row in enumerate(courrier.GESTURES[:2])}
+        first, second = courrier.source_openings(plan)
+        self.assertIn("valides", first)
+        self.assertIn("courte", second)
+
+    def test_old_french_grammar_and_new_traces_do_not_collide(self):
+        _, plan = lettres.prepare(self.source, self.out, self.engine, continuous=True)
+        with patch.object(self.engine, "infer", wraps=self.engine.infer) as generate:
+            old = courrier.compose(self.engine, self.out, plan, revision=5)
+            new = courrier.compose(self.engine, self.out, plan)
+            self.assertEqual(old, new)  # même réponse du modèle factice
+            self.assertEqual(generate.call_args_list[0].args[2]["x-grammar"], contraintes.letters())
+            self.assertEqual(generate.call_args_list[-1].args[0], "lettres/correspondance")
+        self.assertEqual(len(list(self.out.glob("courrier-*.json"))), 2)
+        with patch.object(self.engine, "infer", side_effect=AssertionError):
+            courrier.compose(self.engine, self.out, plan, revision=5)
+            courrier.compose(self.engine, self.out, plan)
+
     def test_inversion_and_wrong_sources(self):
         data = archive("atelier")
         for conv, msg in zip(data, ("Tu es incapable.", "Tais-toi et obéis !")):
@@ -176,7 +234,7 @@ class CourrierTests(unittest.TestCase):
             with patch.object(self.engine, "infer", wraps=self.engine.infer) as generate:
                 lettres.run(self.source, self.out, model="30b")
                 self.assertEqual([x.args[0] for x in generate.call_args_list],
-                                 ["lettres/courrier", "lettres/grammaire"])
+                                 ["lettres/correspondance", "lettres/grammaire"])
         manifest = self.out / "output/pdf/controle.json"
         doc = json.loads(manifest.read_bytes())
         self.assertEqual(doc["lettres"]["revision"], courrier.REVISION)

@@ -112,17 +112,25 @@ class Expert:
         if "x-grammar" in schema:
             i = command.index("--json-schema")
             command[i:i+2] = ["--grammar", schema["x-grammar"]]
-        if prompt in ("lettres/grammaire", "lettres/proofread"):
+        if prompt in ("lettres/grammaire", "lettres/precision", "lettres/proofread"):
             command[command.index("--temp")+1] = "0"
         elif editorial and self.profile.native_instruct:
             command[command.index("--temp")+1] = "0.45"
             command.extend(["--top-p", "0.8", "--top-k", "20", "--min-p", "0",
                             "--repeat-penalty", "1.06", "--repeat-last-n", "256"])
-            if prompt in ("lettres/courrier", "lettres/international"):
+            if prompt in ("lettres/courrier", "lettres/international", "lettres/correspondance"):
                 command.extend(["--dry-multiplier", "0.55", "--dry-allowed-length", "12",
                                 "--dry-penalty-last-n", "2304"])
                 if prompt == "lettres/courrier" and self.profile.digest == PROFILES["30b"].digest:
                     command.extend(["--logit-bias", "99064-5"])  # « vois »
+            if prompt == "lettres/correspondance" and self.profile.digest == PROFILES["30b"].digest:
+                # Segments vérifiés pour ce vocabulaire seulement. Décourager les
+                # auxiliaires du passé, le regard physique et les habitudes supposées.
+                command[command.index("--temp")+1] = "0.28"
+                for bias in ("438-12", "300-9", "49708-10", "33055-10", "12412-8", "99064-6",
+                             "32514-9", "1822-5", "5517-6", "56792-6", "98153-5",
+                             "42993-6", "70051-5", "5250-4", "21162-4", "97295-5"):
+                    command.extend(["--logit-bias", bias])
             if prompt == "lettres/present" and self.profile.digest == PROFILES["30b"].digest:
                 # Vocabulaire vérifié pour ce GGUF uniquement. Préférer le présent
                 # aux souvenirs. Les mots restent possibles, le contrôle reste obligatoire.

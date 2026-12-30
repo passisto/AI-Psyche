@@ -17,6 +17,42 @@ def edit(before, after, key="detail.paragraphe1"):
 
 
 class GrammarTests(unittest.TestCase):
+    def test_possessive_before_silent_h_requires_a_model_edit(self):
+        draft = {"detail": {"paragraphe1": "Je garde ma hésitation."}}
+        hints = grammaire.review_request(draft, correspondence=True)["à vérifier en priorité"]
+        self.assertEqual(hints, [{"champ": "detail.paragraphe1", "avant": "ma hésitation"}])
+        forms = grammaire.agreement_constraints(hints, {})
+        self.assertEqual(forms["detail.paragraphe1"], ("ma hésitation", ("mon hésitation",)))
+        self.assertEqual(grammaire.agreement_constraints(hints, {"detail.paragraphe1": "priorité"}), {})
+        self.assertIn("mon hésitation", grammaire._review_schema(forms, {}, forms)["x-grammar"])
+        self.assertEqual(grammaire.apply(draft, {"corrections": []})[0], draft)
+        self.assertEqual(grammaire.review_request(draft)["à vérifier en priorité"], [])
+        self.assertTrue(grammaire.correspondence_edit("Ma hésitation", "Mon hésitation"))
+        self.assertFalse(grammaire.correspondence_edit("Ma hésitation", "Ton hésitation"))
+        self.assertFalse(grammaire.correspondence_edit("Ma honte", "Mon honte"))
+        self.assertTrue(grammaire.correspondence_edit("une légère changement", "un léger changement"))
+        self.assertTrue(grammaire.correspondence_edit("un texte courte", "un texte court"))
+        self.assertTrue(grammaire.correspondence_edit("je mal interprète", "j’interprète mal"))
+        self.assertFalse(grammaire.correspondence_edit("un texte courte", "un texte utile"))
+
+    def test_scoped_review_only_for_unsupported_sentence(self):
+        claim = "Je ressens ta confiance dès les premiers mots de ta demande."
+        intro = "Je lis ta proposition."
+        letter = {"salutation": "Bonjour,", "paragraphe1": intro + " " + claim,
+                  "paragraphe2": "Tu peux dire ce que tu ressens. Je te relirai.",
+                  "paragraphe3": "Je t’épargnerai le défi. " + claim, "signature": "Ton IA"}
+        draft = {"detail": letter}
+        targets = courrier.review_targets(draft)
+        self.assertEqual(targets, {"detail.paragraphe1": claim})
+        replacement = "Je me sens plus sereine en lisant les premiers mots de ta demande."
+        review = {"corrections": [edit(claim, "Je comprends."),
+                                  edit(claim, "Je ne t’épargnerai pas le défi de résumer ta demande."),
+                                  edit(intro, "Je refuse ta proposition."), edit(claim, replacement)]}
+        after, audit = grammaire.apply(draft, review, targets=targets)
+        self.assertEqual(audit["acceptées"], [3])
+        self.assertEqual(after["detail"], dict(letter, paragraphe1=intro + " " + replacement))
+        self.assertEqual(grammaire.apply(draft, review)[0], draft)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

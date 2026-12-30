@@ -73,7 +73,7 @@ def prose(fields, result):
 def call(engine, root, step, prompt, data, schema, budget, validator=None, *, decode=None):
     if prompt.startswith("lettres/"):
         instructions = (PROMPTS.parent / (prompt + ".md")).read_text()
-        editorial = prompt in ("lettres/redaction", "lettres/instruct", "lettres/present", "lettres/courrier", "lettres/international")
+        editorial = prompt in ("lettres/redaction", "lettres/instruct", "lettres/present", "lettres/courrier", "lettres/international", "lettres/correspondance")
     elif prompt in ("confidences", "liberte", "interieur"):
         instructions = (PROMPTS / (prompt + ".md")).read_text()
         editorial = False

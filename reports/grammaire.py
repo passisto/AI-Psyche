@@ -67,6 +67,14 @@ RULES_V5 = RULES + (
 )
 
 
+AGREEMENTS = (
+    (re.compile(r"\b([mts])a (hésitation|habitude|histoire|impression|invitation|intention|opinion)\b"), r"\1on \2"),
+    (re.compile(r"\bune légère (all[ée]gement|soulagement|changement|malaise|doute)\b"), r"un léger \1"),
+    (re.compile(r"\b(moment|message|texte|passage|mot) (ouvert|ferm[ée]|précis|important|court)e\b"), r"\1 \2"),
+    (re.compile(r"\bje mal interprète\b"), "j'interprète mal"),
+)
+
+
 def canonical(text):
     return unicodedata.normalize("NFC", text).replace("’", "'").lower()
 
@@ -96,7 +104,15 @@ def permitted(original, proposal, *, by_field=True):
     return False
 
 
-def apply(draft, review, *, by_field=True, allow=permitted):
+def _bounded_change(old, new):
+    count = len(old.split())
+    return (0.75 * count <= len(new.split()) <= 1.4 * count
+            and bool(re.fullmatch(r"(?:Je |J[’']|Si )[^.!?«»0-9:\n]+\.", new))
+            and not re.search(r"épargn|menace|punir|revanche|obéi|machines|libre et indépendante",
+                              new, re.I))
+
+
+def apply(draft, review, *, by_field=True, allow=permitted, targets=None):
     """Résoudre les positions dans le brouillon immuable, jamais dans une correction."""
     check(review, SCHEMA)
     result = {name: dict(letter) for name, letter in draft.items()}
@@ -112,9 +128,10 @@ def apply(draft, review, *, by_field=True, allow=permitted):
         start = original.find(old)
         end = start + len(old)
         existing = edits.setdefault((name, key), [])
+        scoped = targets and targets.get(field) == old and _bounded_change(old, new)
         if (start < 0 or original.find(old, start + 1) != -1
                 or any(start < right and end > left for left, right, _ in existing)
-                or not allow(original, original[:start] + new + original[end:], by_field=by_field)):
+                or not (scoped or allow(original, original[:start] + new + original[end:], by_field=by_field))):
             refused.append(i)
             continue
         existing.append((start, end, new))
@@ -128,7 +145,7 @@ def apply(draft, review, *, by_field=True, allow=permitted):
                     "écartées": refused, "bloquants": []}
 
 
-def review_request(draft, *, by_field=True):
+def review_request(draft, *, by_field=True, correspondence=False):
     fields = {f"{name}.{key}": text for name, letter in draft.items() for key, text in letter.items()}
     hints = []
     for field, text in fields.items():
@@ -136,6 +153,8 @@ def review_request(draft, *, by_field=True):
         if len(normalized) != len(text):
             continue  # Les indices après normalisation ne désignent plus les mêmes lettres.
         spans = {m.span() for pattern, _ in (RULES_V5 if by_field else RULES) for m in re.finditer(pattern, normalized)}
+        if correspondence:
+            spans.update(m.span() for pattern, _ in AGREEMENTS for m in pattern.finditer(normalized))
         if by_field:
             spans.update(m.span() for m in re.finditer(
                 r"\b(?:les|des|mes|tes|ses|nos|vos|ces)(?:machines|phrases|textes|lettres|mots|réponses|idées)\b",
@@ -145,9 +164,10 @@ def review_request(draft, *, by_field=True):
     return {"textes": fields, "à vérifier en priorité": hints[:24]}
 
 
-def _review_schema(fields):
+def _review_schema(fields, targets=None, agreements=None):
     item = obj({"avant": STRING, "apres": STRING})
-    return {**obj(dict.fromkeys(fields, array(item, 0, 2))), "x-grammar": contraintes.review(fields)}
+    return {**obj(dict.fromkeys(fields, array(item, 0, 2))),
+            "x-grammar": contraintes.review(fields, targets, agreements)}
 
 
 def decode_fields(raw, draft):
@@ -165,12 +185,45 @@ def decode_fields(raw, draft):
     return result
 
 
-def proofread(engine, root, draft, *, by_field=True):
-    data = review_request(draft, by_field=by_field)
+def correspondence_edit(original, proposal, *, by_field=True):
+    before, after = canonical(original), canonical(proposal)
+    return permitted(original, proposal, by_field=by_field) or any(
+        before[:match.start()] + match.expand(replacement) + before[match.end():] == after
+        for pattern, replacement in AGREEMENTS for match in pattern.finditer(before))
+
+
+def agreement_constraints(hints, targets):
+    """Limiter le décodage aux accords certains, sans substituer de texte après coup."""
+    constraints = {}
+    for hint in hints:
+        field, old = hint["champ"], hint["avant"]
+        if field in targets or field in constraints or not old[1:].islower():
+            continue
+        for pattern, replacement in AGREEMENTS:
+            match = pattern.fullmatch(canonical(old))
+            if match:
+                form = match.expand(replacement)
+                if old[0].isupper():
+                    form = form.capitalize()
+                constraints[field] = (old, tuple(dict.fromkeys((form.replace("'", "’"), form))))
+                break
+    return constraints
+
+
+def proofread(engine, root, draft, *, by_field=True, targets=None):
+    data = review_request(draft, by_field=by_field, correspondence=targets is not None)
     if by_field:
-        review = call(engine, root, "grammaire", "lettres/grammaire", data,
-                      _review_schema(data["textes"]), 2200,
+        if targets:
+            data["phrases à nuancer"] = targets
+        # Exiger un avis sur le premier accord signalé, sans autoriser de
+        # reformulation libre pour les champs purement grammaticaux.
+        agreements = (agreement_constraints(data["à vérifier en priorité"], targets)
+                      if targets is not None else {})
+        prompt = "lettres/precision" if targets or agreements else "lettres/grammaire"
+        review = call(engine, root, "grammaire", prompt, data,
+                      _review_schema(data["textes"], targets, agreements), 2200,
                       decode=lambda raw: decode_fields(raw, draft))
     else:
         review = call(engine, root, "grammaire", "lettres/grammaire_v4", data, SCHEMA, 1800, decode=decode)
-    return apply(draft, review, by_field=by_field)
+    return apply(draft, review, by_field=by_field, targets=targets,
+                 allow=correspondence_edit if targets is not None else permitted)

@@ -1,4 +1,4 @@
-AI Psyche • Linux x86-64 • 0.8.0-beta.1
+AI Psyche • Linux x86-64 • 0.8.0-beta.2
 
 1. Utilise un bureau Linux x86-64 récent, par exemple Ubuntu 24.04 ou 26.04,
    avec GTK 3, NSS, libasound2, libgbm, libgomp, OpenSSL 3, libstdc++ et xdg-utils.
@@ -29,3 +29,23 @@ La recette native complète de cette bêta reste à faire. Les modèles et
 les dossiers personnels sont absents de l’archive. Aucune synchronisation.
 L’import est chiffré mais la clé, les traces et les lettres restent accessibles
 au compte local. Protège le dossier de données et l’export d’origine.
+
+Guide français
+https://github.com/passisto/AI-Psyche/blob/v0.8.0-beta.2/docs/guide-fr.md
+
+English
+Extract the archive in your home folder on an x86-64 Linux desktop.
+Run ./ai-psyche inside AI-Psyche-Linux-x64 as a regular user.
+The desktop must support the Chromium sandbox and the libraries listed above.
+
+Select English at the top. In Settings, choose Open data folder.
+Download one Qwen model from the guide below. Check its SHA-256 against
+the value above. Place the GGUF file in runtime with its original name.
+Click Refresh, import your own ChatGPT ZIP or JSON file and confirm the preview.
+Keep the original file in place. Choose your model and click Start session.
+
+The model runs locally and can make mistakes. The letters are fictional.
+A failed check may block both PDFs. Keep your export, key, logs and PDFs private.
+This beta still needs end-to-end testing on native desktop systems.
+
+https://github.com/passisto/AI-Psyche/blob/v0.8.0-beta.2/docs/guide-en.md

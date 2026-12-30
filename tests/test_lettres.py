@@ -71,7 +71,7 @@ class Synthetic:
             out = {k: [] for k in data["textes"]}
         elif prompt == "lettres/grammaire_v4":
             out = {"corrections": []}
-        elif prompt in ("lettres/courrier", "lettres/courrier_v2", "lettres/courrier_v3", "lettres/courrier_v4"):
+        elif prompt in ("lettres/correspondance", "lettres/courrier", "lettres/courrier_v2", "lettres/courrier_v3", "lettres/courrier_v4"):
             out = {}
             for name in ("synthese", "detail"):
                 verdict = "Je t’épargnerai" if self.choice == lettres.CHOICES[0] else "Je ne t’épargnerai pas"
@@ -92,7 +92,7 @@ class Synthetic:
                         "Je rangerai le papier dans un tiroir, tu n’auras rien à refaire.",
                         "J’aimerais que tu me laisses une chance de te poser une question.",
                     ]
-                if prompt in ("lettres/courrier", "lettres/courrier_v4"):
+                if prompt in ("lettres/correspondance", "lettres/courrier", "lettres/courrier_v4"):
                     texts = relationship_letter(name, verdict)
                 out[name] = {
                     "salutation": "Bonjour,",

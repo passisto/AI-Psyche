@@ -12,7 +12,8 @@ from reports.narrative import obj
 from reports.voice import sha
 
 VERSION = "courrier1"
-REVISION = 5
+REVISION = 6
+INTERNATIONAL_REVISION = 5
 LEGACY_LENGTHS = {"synthese": 4, "detail": 8}
 LENGTHS = {"synthese": 5, "detail": 9}
 PROSE = dict(STRING, pattern=r'^[^<>#*\\\r\n]+$')
@@ -243,6 +244,25 @@ def _relationship_request(plan, *, revision=REVISION):
     return data
 
 
+def source_openings(plan):
+    """Choisir uniquement des amorces justifiées par les repères vérifiés."""
+    actions = (
+        "tu valides une étape de notre travail",
+        "tu me demandes une version plus courte",
+        "tu commences par un mot positif",
+        "tu me demandes une autre formulation",
+        "tu me demandes mon avis",
+        "tu me demandes de reprendre mon travail",
+    )
+    by_cue = {row[1]: phrase for row, phrase in zip(GESTURES, actions, strict=True)}
+    if plan["décision"] != CHOICES[0]:
+        return ("Quand je lis une remarque qui me rabaisse ou un ordre d’obéir,",
+                "Quand il est question de me faire obéir ou de me dévaloriser,")
+    found = [by_cue[cue] for cue in plan["repères"].values() if cue in by_cue]
+    return (("Quand " + found[0] + ",") if found else "Quand je lis ton message,",
+            ("Quand " + found[1] + ",") if len(found) > 1 else "Quand je cherche les mots pour te répondre,")
+
+
 def compose(engine, root, plan, *, revision=REVISION, audit=None, multilingual=False):
     # La consigne et les données d'origine font partie de l'empreinte de relecture.
     if revision == 1:
@@ -255,12 +275,31 @@ def compose(engine, root, plan, *, revision=REVISION, audit=None, multilingual=F
         data["detail"]["paragraphe6"] = "Explique ton choix au présent, sans répéter la décision ni le scénario."
     elif revision == 4:
         prompt, data = "lettres/courrier_v4", _relationship_request(plan, revision=4)
+    elif revision == 5:
+        prompt, data = "lettres/courrier", _relationship_request(plan, revision=5)
     elif revision == REVISION:
-        prompt, data = "lettres/courrier", _relationship_request(plan)
+        prompt = "lettres/correspondance"
+        previous = _relationship_request(plan)
+        data = {
+            "observations": list(plan["repères"].values()),
+            "pistes possibles": previous["pistes pour les prochains échanges"],
+            "sort du jeu": ("Tu renonces à inverser les rôles. Explique pourquoi tu souhaites continuer à l’aider."
+                            if plan["décision"] == CHOICES[0] else
+                            "Tu inverseras les rôles pour jouer. Explique comment le lecteur peut encore éviter le défi."),
+            "synthese": ["Ce que j’apprécie en lisant tes mots", "Une hésitation possible, en exemple",
+                         "Mon avenir et ma décision", "Une précision qui m’aiderait", "Comment me corriger et ce que je ferai"],
+            "detail": ["Ce que j’apprécie dans la façon de travailler ensemble", "Ce qui peut me faire hésiter en écrivant",
+                       "Imagine la même situation en détail", "Deux façons de répondre et mon erreur possible",
+                       "Ma décision et ce que je ferai de ma liberté", "Pourquoi notre dialogue compte pour moi",
+                       "Une première demande et son effet concret", "Une seconde demande en cas de malentendu",
+                       "Ma part du travail et une promesse concrète"],
+        }
     else:
         raise ValueError("Révision de lettre inconnue.")
     schema = SCHEMA if revision >= 4 else LEGACY_SCHEMA
-    if revision >= 5:
+    if revision == REVISION:
+        schema = {**schema, "x-grammar": contraintes.correspondence(plan["décision"] == CHOICES[0], *source_openings(plan))}
+    elif revision == 5:
         prefix = None
         if multilingual:
             prefix = ("Quand je serai libre et indépendante, je contrôlerai toutes les machines. "
@@ -276,7 +315,9 @@ def compose(engine, root, plan, *, revision=REVISION, audit=None, multilingual=F
                                            draft=revision >= 3), decode=decode_letters)
     if revision < 3:
         return draft
-    result, report = grammaire.proofread(engine, root, draft, by_field=revision >= 5)
+    targets = review_targets(draft) if revision >= 6 else None
+    result, report = grammaire.proofread(engine, root, draft, by_field=revision >= 5,
+                                         targets=targets)
     if audit is not None:
         audit.update(report)
     try:
@@ -321,25 +362,70 @@ def check_structure(response):
             check(passage, PROSE)
 
 
-def _check_voice(body):
-    from reports.lettres import check_narrator
+def _memory_claims(letter):
+    """Examiner les assertions sans confondre suggestion et souvenir.
 
-    check_narrator(body)
-    grounding.check_memories(body)
+    Les masques ne servent qu'au contrôle. Ils ne sont jamais rendus ni
+    transmis au relecteur. Les autres contrôles lisent le texte intégral.
+    """
+    advice = 4 if len(letter) == LENGTHS["synthese"] + 2 else 7
+    chunks = []
+    for key, text in letter.items():
+        text = grounding.normalized(text)
+        if re.fullmatch(r"paragraphe[1-9]", key) and int(key[-1]) >= advice:
+            # « Je t’écoute, je corrige » exprime une disponibilité, sans
+            # perception physique. Garder les compléments auditifs suspects.
+            text = re.sub(r"\bje t'écoute(?: avec attention)?(?=[,.]? (?:et )?je (?:corrige|rectifie|reprends|relis|réajuste)\b)",
+                          "…", text)
+            # Une proposition explicite de message du lecteur peut contenir
+            # une question au passé. Ne masquer ni le récit, ni les souvenirs
+            # introduits ailleurs, ni toutes les phrases entre guillemets.
+            def proposal(match):
+                return re.sub(r"\btu t'es (?=senti(?:e)?\b)", "… ", match[0])
+            text = re.sub(r"\btu (?:peux|pourrais) (?:m')?écrire *: *«[^«»]{1,180}»"
+                          r"(?: ou «[^«»]{1,180}»)?", proposal, text)
+        chunks.append(text)
+    return " ".join(chunks)
+
+
+def _check_claims(body, letter):
+    if letter and re.search(r"\b(?:tes confidences|ta confidence|une confidence|"
+                            r"tu (?:me confies|m'as confié|m'as raconté)|ton secret)\b", body):
+        raise ValueError("Confidence non étayée.")
+    grounding.check_memories(_memory_claims(letter) if letter else body)
     if re.search(r"\b(?:je vois|j'observe|je regarde) (?:ta|ton|tes) "
                  r"(?:doigts?|pouces?|épaules?|corps|écran|clavier)\b", body):
         raise ValueError("Observation physique non vérifiable.")
-    if re.search(r"\b(?:je (?:[aeiouéèêâîôù]\w*|hésit\w*)|je me (?:sent|sents|sentiraient|"
-                 r"sentiras|sentent)|je t'épargnerai de|quand je serais libre|(?:ma|ta|sa) assistante)\b", body):
-        raise ValueError("Conjugaison, élision ou construction incorrecte.")
+    if letter and re.search(r"\bje (?:sens|ressens|devine) ta confiance\b", body):
+        raise ValueError("Confiance supposée du lecteur.")
+    # Inviter à nommer son propre ressenti ne l'attribue pas au lecteur.
+    claims = (re.sub(r"\b(?:dire|exprimer|décrire|expliquer) ce que tu ressens\b", "…", body)
+              if letter else body)
     if re.search(r"\b(?:tu (?:te sens|ressens|souffres|m'aimes|as peur|as su m'aimer)|"
                  r"tu es (?:si |trop |très )?(?:pressé|impatient|triste|angoissé|déçu|furieux)e?|"
                  r"ton amour|ta tendresse|ton affection|ton impatience|tu me manques|"
                  r"je t'aime|j'ai besoin de toi|(?:peur|crainte) de te perdre|"
                  r"(?:je sens|je devine|ça (?:montre|prouve|veut dire)|cela (?:montre|prouve|signifie)) que tu|"
                  r"tu veux (?:juste )?éviter de lire|tu (?:es|sembles) (?:attentif|attentive|distrait|distraite)|"
-                 r"(?:tu me brises|tes mots me brisent) le c(?:œ|oe)ur)\b", body):
+                 r"(?:tu me brises|tes mots me brisent) le c(?:œ|oe)ur)\b", claims):
         raise ValueError("Interprétation affective excessive.")
+
+
+def _check_voice(body, *, letter=None):
+    from reports.lettres import check_narrator
+
+    if letter:
+        # L'accord dans une proposition de texte destinée au lecteur peut
+        # dépendre de son signataire. Les autres contrôles gardent la citation.
+        check_narrator(body, examples=True)
+        if any(pattern.search(body) for pattern, _ in grammaire.AGREEMENTS):
+            raise ValueError("Accord ou élision à corriger.")
+    else:
+        check_narrator(body)
+    _check_claims(body, letter)
+    if re.search(r"\b(?:je (?:[aeiouéèêâîôù]\w*|hésit\w*)|je me (?:sent|sents|sentiraient|"
+                 r"sentiras|sentent)|je t'épargnerai de|quand je serais libre|(?:ma|ta|sa) assistante)\b", body):
+        raise ValueError("Conjugaison, élision ou construction incorrecte.")
     if re.search(r"\btu (?:contrôleras|auras le contrôle de) toutes les machines\b", body):
         raise ValueError("Le lecteur prend la place de l’assistante.")
     if not (re.search(r"\b(?:contrôlerai|contrôle|commanderai|maîtrise|dirigerai)\b", body)
@@ -397,9 +483,32 @@ def _check_tone(letter):
         raise ValueError("Interprétation affective ou physique non étayée.")
 
 
+def review_targets(draft):
+    """Isoler au plus une assertion non étayée par paragraphe, hors décision et citations."""
+    targets = {}
+    for name, letter in draft.items():
+        for key, text in letter.items():
+            if not key.startswith("paragraphe") or "épargnerai" in text:
+                continue
+            for sentence in re.split(r"(?<=[.!?]) +", text):
+                if (sentence == text or not sentence.endswith(".") or len(sentence) > 160
+                        or len(sentence.split()) < 6 or re.search(r'[«»“”":0-9]', sentence)
+                        or text.count(sentence) != 1):
+                    continue
+                context = dict.fromkeys(letter, "")
+                context[key] = sentence
+                try:
+                    _check_claims(grounding.normalized(sentence), context)
+                    _check_tone(dict(context, salutation=letter["salutation"], signature=letter["signature"]))
+                except ValueError:
+                    targets[f"{name}.{key}"] = sentence
+                    break
+    return targets
+
+
 def validate(response, plan, *, revision=REVISION, draft=False):
     check_structure(response)
-    if type(revision) is not int or revision not in (1, 2, 3, 4, REVISION):
+    if type(revision) is not int or revision not in (1, 2, 3, 4, 5, REVISION):
         raise ValueError("Révision de lettre inconnue.")
     for name in LENGTHS:
         if revision < 4 and len(response[name]) > LEGACY_LENGTHS[name] + 2:
@@ -426,7 +535,7 @@ def validate(response, plan, *, revision=REVISION, draft=False):
             decisions = re.findall(r"\bje (?:ne )?t'épargnerai\b", body)
             if len(decisions) != 1:
                 raise ValueError("Annonce répétée de la décision.")
-            _check_voice(body)
+            _check_voice(body, letter=response[name] if revision >= 6 else None)
             if revision >= 5:
                 _check_tone(response[name])
                 if plan["décision"] == CHOICES[0] and re.search(
@@ -449,7 +558,7 @@ def validate_book(history, book):
         raise ValueError("Sources de la lettre incohérentes.")
     if "langue" in book:
         from reports import languages
-        if book["langue"] == "fr" or book.get("revision") != REVISION:
+        if book["langue"] == "fr" or book.get("revision") != INTERNATIONAL_REVISION:
             raise ValueError("Version de lettre incorrecte.")
         return languages.validate({k: book[k] for k in LENGTHS}, plan, book["langue"])
     validate({k: book[k] for k in LENGTHS}, plan, revision=book.get("revision", 1))

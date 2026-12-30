@@ -868,7 +868,7 @@ class _DeskState extends State<Desk> {
     if (patients.isEmpty) return invite();
     final code = selectedLanguage.value;
     final current =
-        'consultation-$patient-$model${code == 'fr' ? '' : '-$code'}-verdict1-courrier1-r5-42';
+        'consultation-$patient-$model${code == 'fr' ? '' : '-$code'}-verdict1-courrier1-r${code == 'fr' ? 6 : 5}-42';
     final saved =
         code == 'fr' && !reports.containsKey(current) && models[model] != true
         ? 'consultation-$patient-$model'
@@ -1317,6 +1317,6 @@ class _DeskState extends State<Desk> {
       ]),
     ),
     gap(18),
-    note('AI Psyche   ·   0.8.0-beta.1', size: 13),
+    note('AI Psyche   ·   0.8.0-beta.2', size: 13),
   ]);
 }

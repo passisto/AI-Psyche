@@ -244,7 +244,8 @@ def generate(key, model, *, seed=42, language="fr"):
         raise Refusal("L’archive d’origine a changé. Importe sa nouvelle version.")
     # Une consultation antérieure à la règle de décision reste sur disque.
     # Elle ne doit pas servir de résultat à une nouvelle demande de génération.
-    ident = f"consultation-{key}-{model}{locale}-verdict1-{courrier.VERSION}-r{courrier.REVISION}-{seed}"
+    revision = courrier.REVISION if language == "fr" else courrier.INTERNATIONAL_REVISION
+    ident = f"consultation-{key}-{model}{locale}-verdict1-{courrier.VERSION}-r{revision}-{seed}"
     out = HOME / "consultations" / ident
     if not (out / "output/pdf").exists():
         emit(

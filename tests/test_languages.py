@@ -53,7 +53,7 @@ class LanguagesTests(unittest.TestCase):
             model = Synthetic(CHOICES[0])
             plan = courrier.make_plan(read(src, letters=True))
             with patch.object(model, "infer", wraps=model.infer) as generate:
-                courrier.compose(model, root, plan, multilingual=True)
+                courrier.compose(model, root, plan, revision=5, multilingual=True)
                 grammar = generate.call_args_list[0].args[2]["x-grammar"]
                 self.assertEqual(grammar.count("un écran de PC. Je t’épargnerai la tâche"), 2)
                 self.assertNotIn("un écran de PC", contraintes.letters())
