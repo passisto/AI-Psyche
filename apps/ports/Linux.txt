@@ -1,0 +1,31 @@
+AI Psyche • Linux x86-64 • 0.8.0-beta.1
+
+1. Utilise un bureau Linux x86-64 récent, par exemple Ubuntu 24.04 ou 26.04,
+   avec GTK 3, NSS, libasound2, libgbm, libgomp, OpenSSL 3, libstdc++ et xdg-utils.
+   La configuration du système doit autoriser le bac à sable Chromium.
+2. Extrais le fichier dans ton dossier personnel, sans utiliser sudo.
+   tar -xzf AI-Psyche-Linux-x64.tar.gz
+   cd AI-Psyche-Linux-x64
+   ./ai-psyche
+3. Dans Paramètres, ouvre le dossier de données. Le sous-dossier runtime se
+   trouve dans ~/.local/share/ai-psyche/runtime ou dans
+   $XDG_DATA_HOME/ai-psyche/runtime si cette variable est configurée.
+
+4. Choisis un modèle sur https://github.com/passisto/AI-Psyche
+   Les liens vers les deux fichiers GGUF figurent dans le guide de démarrage.
+   Copie le modèle dans runtime sans le renommer. Le moteur CPU est inclus.
+
+   Qwen3-14B-Q4_K_M.gguf
+   SHA-256 500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0
+   Qwen3-30B-A3B-Instruct-2507-IQ4_XS.gguf
+   SHA-256 bd03aa8b332adb414eb842ec725b4a5dd116b17b57d4e5543ba742587a3c5e21
+
+5. Clique sur Actualiser, puis importe ton ZIP ou JSON ChatGPT, vérifie
+   l’aperçu et confirme. Conserve cet export pour la génération.
+6. Choisis la langue en haut de la fenêtre, puis le modèle. Lance la
+   consultation et ouvre tes deux lettres. Le récit est une fiction et le modèle peut se tromper.
+
+La recette native complète de cette bêta reste à faire. Les modèles et
+les dossiers personnels sont absents de l’archive. Aucune synchronisation.
+L’import est chiffré mais la clé, les traces et les lettres restent accessibles
+au compte local. Protège le dossier de données et l’export d’origine.

@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/psyche_importer", "crates/psyche_inference", "crates/psyche_agents", "crates/psyche_scoring"]
+resolver = "2"

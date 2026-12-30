@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>AI Psyche</string>
+<key>CFBundleDisplayName</key><string>AI Psyche</string>
+<key>CFBundleIdentifier</key><string>local.aipsyche.desktop</string>
+<key>CFBundleExecutable</key><string>Psyche</string>
+<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>0.8.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleDevelopmentRegion</key><string>fr</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Lire l’historique que tu as sélectionné pour cette consultation.</string>
+</dict></plist>

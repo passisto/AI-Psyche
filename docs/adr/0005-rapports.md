@@ -1,0 +1,3 @@
+# ADR 005 · Adaptateur de restitution du MVP Mac
+
+Conserver le calcul et les règles dans le cœur Rust. Un adaptateur Python appelle le binaire de scoring sur l’analyse complète puis construit deux documents à partir du même résultat. Les sorties HTML et PDF partagent les mêmes blocs de contenu. ReportLab produit le PDF sans démarrer de navigateur et sans charger de ressources distantes. Ce choix utilise la chaîne locale déjà disponible et ajoute Python, ReportLab et deux polices locales aux dépendances de cet adaptateur. L’empaquetage autonome et la sélection de polices sur les autres plateformes devront être qualifiés avant distribution.

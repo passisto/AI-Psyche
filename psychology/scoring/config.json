@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "poids": {"F": 30, "G": 25, "D": 20, "E": 15, "N": 10},
+  "minimum_messages": 5,
+  "minimum_preuves": 2,
+  "gravite_par_famille": [30, 75, 35, 55, 60, 35, 55, 50, 55, 35, 60, 85, 55, 50, 85, 60, 40, 60]
+}

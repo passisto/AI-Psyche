@@ -1,0 +1,50 @@
+{
+  "electron-v45.8.2-darwin-arm64.zip": [
+    "https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-darwin-arm64.zip",
+    "4b70082b29acbb746d1a0d4f20290ca7f988f2c07a29a2082b2b3b88bac79b1e"
+  ],
+  "electron-v45.8.2-linux-x64.zip": [
+    "https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-linux-x64.zip",
+    "fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3"
+  ],
+  "electron-v45.8.2-win32-x64.zip": [
+    "https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip",
+    "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3"
+  ],
+  "llama-b13171-bin-ubuntu-x64.tar.gz": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-x64.tar.gz",
+    "9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b"
+  ],
+  "llama-b13171-bin-win-cpu-x64.zip": [
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip",
+    "5d91f747a77f5418ba825ec7f6b7a51c31fdbada720a51ad6ba3c3982525fbef"
+  ],
+  "cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz": [
+    "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da"
+  ],
+  "cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": [
+    "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad"
+  ],
+  "llvm-mingw-20261215-ucrt-macos-universal.tar.xz": [
+    "https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-macos-universal.tar.xz",
+    "b4351e7d29b9b0a706802a29e9006b0c617e06608d8d781d521d463c783bf46c"
+  ],
+  "ssl.deb": [
+    "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_amd64.deb",
+    "43ef5c109056b1507a0972631ee8292e727029aeda1516b4672cb041730ae3af"
+  ],
+  "openssl.zst": [
+    "https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-openssl-3.6.5-1-any.pkg.tar.zst",
+    "389d1af21e99223d9e2cd32d4c073131b276da85be7636bd8d23571f6938864f"
+  ],
+  "fonts.deb": [
+    "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+    "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76"
+  ],
+  "fonts-extra.deb": [
+    "https://deb.debian.org/debian/pool/main/f/fonts-dejavu/fonts-dejavu-extra_2.37-6_all.deb",
+    "6cb7ed32de6df209c065e9e5cc5154a2f36d4c334d9a0af534fabb67d38ab75b"
+  ]
+}

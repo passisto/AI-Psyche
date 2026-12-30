@@ -1,0 +1,11 @@
+[package]
+name = "psyche-agents"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+psyche-importer = { path = "../psyche_importer" }
+psyche-inference = { path = "../psyche_inference" }

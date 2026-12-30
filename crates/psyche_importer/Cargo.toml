@@ -1,0 +1,13 @@
+[package]
+name = "psyche-importer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+rusqlite = { version = "0.37", features = ["bundled-sqlcipher"] }
+serde = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+zip = { version = "4", default-features = false, features = ["deflate"] }

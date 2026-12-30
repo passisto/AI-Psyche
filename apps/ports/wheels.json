@@ -1,0 +1,17 @@
+{
+  "common/arabic_reshaper-3.0.0-py3-none-any.whl": "3f71d5034bb694204a239a6f1ebcf323ac3c5b059de02259235e2016a1a5e2dc",
+  "common/python_bidi-0.4.2-py2.py3-none-any.whl": "50eef6f6a0bbdd685f9e8c207f3c9050f5b578d0a46e37c76a9c4baea2cc2e13",
+  "common/six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+  "mac/charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl": "92bf85ecec3ad6374ae50d870bd1deb34de12bc1158b5fd09036d4c435c6f58c",
+  "mac/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52",
+  "mac/pypdf-6.21.4-py3-none-any.whl": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",
+  "mac/reportlab-4.4.10-py3-none-any.whl": "5abc815746ae2bc44e7ff25db96814f921349ca814c992c7eac3c26029bf7c24",
+  "manylinux_2_28_x86_64/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+  "manylinux_2_28_x86_64/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+  "manylinux_2_28_x86_64/pypdf-6.21.4-py3-none-any.whl": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",
+  "manylinux_2_28_x86_64/reportlab-4.4.10-py3-none-any.whl": "5abc815746ae2bc44e7ff25db96814f921349ca814c992c7eac3c26029bf7c24",
+  "win_amd64/charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl": "40b2ba91f0851aa864994b3c7022e4d96d09026717e6a72e44410d6fb3a74a13",
+  "win_amd64/pillow-13.0.0-cp312-cp312-win_amd64.whl": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+  "win_amd64/pypdf-6.21.4-py3-none-any.whl": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",
+  "win_amd64/reportlab-4.4.10-py3-none-any.whl": "5abc815746ae2bc44e7ff25db96814f921349ca814c992c7eac3c26029bf7c24"
+}

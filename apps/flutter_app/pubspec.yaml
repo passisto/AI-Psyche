@@ -1,0 +1,17 @@
+name: ai_psyche
+description: Consultations privées sur cet appareil.
+publish_to: none
+version: 0.8.0-beta.1+8
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.14.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

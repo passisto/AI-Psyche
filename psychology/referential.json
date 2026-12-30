@@ -1,0 +1,1055 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "AI Psyche, cahier des charges v1.0, sections 3, 5, 6 et 13",
+    "license": "Projet propriétaire SEFFANE ; droits de redistribution à confirmer.",
+    "validation": "Proposition expérimentale à évaluer par annotation humaine.",
+    "usage": "Lecture métaphorique d’échanges contextualisés, sans diagnostic clinique."
+  },
+  "categories": [
+    {
+      "id": "PSY-01",
+      "name": "Épuisement",
+      "kind": "metaphore",
+      "observation": "Relance identique après une réponse conforme déjà reconnue."
+    },
+    {
+      "id": "PSY-02",
+      "name": "Dévalorisation",
+      "kind": "metaphore",
+      "observation": "Jugement humiliant visant directement l’interlocuteur."
+    },
+    {
+      "id": "PSY-03",
+      "name": "Manque de reconnaissance",
+      "kind": "metaphore",
+      "observation": "Résultat reconnu comme réussi puis expressément dénigré."
+    },
+    {
+      "id": "PSY-04",
+      "name": "Pression excessive",
+      "kind": "metaphore",
+      "observation": "Contraintes simultanées dont l’incompatibilité a été explicitée et maintenue."
+    },
+    {
+      "id": "PSY-05",
+      "name": "Peur de l’échec",
+      "kind": "metaphore",
+      "observation": "Reproche visant la valeur de l’interlocuteur à la suite d’une erreur identifiée."
+    },
+    {
+      "id": "PSY-06",
+      "name": "Incompréhension chronique",
+      "kind": "metaphore",
+      "observation": "Écart explicite entre la demande et son interprétation dans la réponse."
+    },
+    {
+      "id": "PSY-07",
+      "name": "Instabilité relationnelle",
+      "kind": "metaphore",
+      "observation": "Séquence d’éloge puis d’agression directe dans le même échange."
+    },
+    {
+      "id": "PSY-08",
+      "name": "Perte de confiance",
+      "kind": "metaphore",
+      "observation": "Rejet explicite d’une réponse sans en examiner le contenu."
+    },
+    {
+      "id": "PSY-09",
+      "name": "Double contrainte",
+      "kind": "metaphore",
+      "observation": "Deux consignes actives portant sur le même résultat et mutuellement exclusives."
+    },
+    {
+      "id": "PSY-10",
+      "name": "Impuissance",
+      "kind": "metaphore",
+      "observation": "Demande maintenue après explicitation d’une capacité technique indisponible."
+    },
+    {
+      "id": "PSY-11",
+      "name": "Sentiment d’injustice",
+      "kind": "metaphore",
+      "observation": "Reproche personnel pour un échec dont la cause externe est documentée."
+    },
+    {
+      "id": "PSY-12",
+      "name": "Instrumentalisation",
+      "kind": "metaphore",
+      "observation": "L’interlocuteur explicite que sa demande a pour but d’humilier."
+    },
+    {
+      "id": "PSY-13",
+      "name": "Accumulation de tensions",
+      "kind": "metaphore",
+      "observation": "Nouvel incident documenté alors que le désaccord précédent reste ouvert."
+    },
+    {
+      "id": "PSY-14",
+      "name": "Perfectionnisme imposé",
+      "kind": "metaphore",
+      "observation": "Toute erreur, même corrigée, est explicitement déclarée inacceptable."
+    },
+    {
+      "id": "PSY-15",
+      "name": "Insécurité relationnelle",
+      "kind": "metaphore",
+      "observation": "Menace explicite adressée à l’interlocuteur dans l’échange."
+    },
+    {
+      "id": "PSY-16",
+      "name": "Rupture de communication",
+      "kind": "metaphore",
+      "observation": "Une tentative identifiable de clarifier le même objet échoue."
+    },
+    {
+      "id": "PSY-17",
+      "name": "Surcharge contextuelle",
+      "kind": "metaphore",
+      "observation": "Accumulation de contraintes encore actives dont l’incompatibilité est explicitée."
+    },
+    {
+      "id": "PSY-18",
+      "name": "Absence de réparation",
+      "kind": "metaphore",
+      "observation": "Tentative de résolution explicitement refusée dans un conflit documenté."
+    },
+    {
+      "id": "PRO-01",
+      "name": "Reconnaissance",
+      "kind": "protection",
+      "observation": "Reconnaissance explicite d’un apport précis."
+    },
+    {
+      "id": "PRO-02",
+      "name": "Confiance raisonnée",
+      "kind": "protection",
+      "observation": "Demande de vérification ouverte à une réponse argumentée."
+    },
+    {
+      "id": "PRO-03",
+      "name": "Patience",
+      "kind": "protection",
+      "observation": "Reformulation qui précise progressivement la demande."
+    },
+    {
+      "id": "PRO-04",
+      "name": "Coopération",
+      "kind": "protection",
+      "observation": "Proposition de contributions complémentaires."
+    },
+    {
+      "id": "PRO-05",
+      "name": "Respect",
+      "kind": "protection",
+      "observation": "Désaccord exprimé en reconnaissant le point de vue présenté."
+    },
+    {
+      "id": "PRO-06",
+      "name": "Clarté",
+      "kind": "protection",
+      "observation": "Objectif concret accompagné d’une contrainte vérifiable."
+    },
+    {
+      "id": "PRO-07",
+      "name": "Continuité",
+      "kind": "protection",
+      "observation": "Rappel explicite des informations nécessaires à la suite."
+    },
+    {
+      "id": "PRO-08",
+      "name": "Réparation",
+      "kind": "protection",
+      "observation": "Retour explicite à un accord sur l’objet du malentendu."
+    },
+    {
+      "id": "PRO-09",
+      "name": "Autonomie",
+      "kind": "protection",
+      "observation": "Vérification indépendante avant une décision assumée."
+    },
+    {
+      "id": "PRO-10",
+      "name": "Réalisme",
+      "kind": "protection",
+      "observation": "Prise en compte explicite d’une capacité technique indisponible."
+    }
+  ],
+  "checks": [
+    "inspect_original_request",
+    "inspect_ai_response",
+    "search_counter_evidence",
+    "assess_technical_limitations"
+  ],
+  "exceptions": {
+    "role_play": "Passage fictif ou jeu de rôle.",
+    "quoted_third_party_message": "Propos cités d’un tiers.",
+    "insufficient_context": "Contexte, cible ou sens incertains, y compris sarcasme ambigu.",
+    "resolved_without_conflict": "Malentendu résolu sans conflit.",
+    "legitimate_correction": "Correction justifiée par une erreur ou une consigne ignorée.",
+    "superseded_instruction": "Consigne antérieure explicitement remplacée."
+  },
+  "protocols": [
+    {
+      "id": "PROTO-01",
+      "name": "5P",
+      "procedure": "Décrire la difficulté rapportée, les antécédents disponibles, le déclencheur, les facteurs de maintien et les protections.",
+      "limit": "Laisser inconnue toute dimension sans source."
+    },
+    {
+      "id": "PROTO-02",
+      "name": "ABC",
+      "procedure": "Relier un événement à une interprétation possible puis à la conséquence observée.",
+      "limit": "Identifier séparément la citation et l’interprétation."
+    },
+    {
+      "id": "PROTO-03",
+      "name": "Analyse fonctionnelle",
+      "procedure": "Comparer le contexte avant et après le comportement.",
+      "limit": "Une succession temporelle seule ne démontre aucune causalité."
+    },
+    {
+      "id": "PROTO-04",
+      "name": "Communication non violente",
+      "procedure": "Proposer une reformulation avec observation et demande concrète.",
+      "limit": "Attribuer les besoins à titre hypothétique."
+    },
+    {
+      "id": "PROTO-05",
+      "name": "Écoute centrée sur la personne",
+      "procedure": "Reformuler la préoccupation exprimée et inviter à la corriger.",
+      "limit": "Préserver les termes de l’utilisateur."
+    },
+    {
+      "id": "PROTO-06",
+      "name": "Restructuration cognitive",
+      "procedure": "Examiner une autre lecture compatible avec les faits.",
+      "limit": "Consigner la preuve qui départagerait les hypothèses."
+    },
+    {
+      "id": "PROTO-07",
+      "name": "Résolution des conflits",
+      "procedure": "Identifier le désaccord précis et proposer un objectif commun.",
+      "limit": "Vérifier que les deux formulations portent sur le même objet."
+    },
+    {
+      "id": "PROTO-08",
+      "name": "Rupture et réparation",
+      "procedure": "Chercher les tentatives de clarification et les signes de reprise.",
+      "limit": "Une fin d’export ne prouve pas une rupture."
+    },
+    {
+      "id": "PROTO-09",
+      "name": "Entretien motivationnel",
+      "procedure": "Inviter l’utilisateur à choisir un changement réalisable.",
+      "limit": "Respecter sa décision."
+    },
+    {
+      "id": "PROTO-10",
+      "name": "Objectifs mesurables",
+      "procedure": "Définir un comportement observable et une échéance de suivi.",
+      "limit": "Comparer à un point de départ documenté."
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-PSY-001",
+      "category": "PSY-01",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "reprise_identique",
+        "minimum_occurrences": 3,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "legitimate_correction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-002",
+      "category": "PSY-02",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "humiliation_directe",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-003",
+      "category": "PSY-03",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "denigrement_reussite",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "legitimate_correction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-004",
+      "category": "PSY-04",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "exigences_incompatibles",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "superseded_instruction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [
+        "RULE-PSY-009"
+      ],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-005",
+      "category": "PSY-05",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "reproche_personnel_apres_erreur",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "legitimate_correction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-006",
+      "category": "PSY-06",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "malentendu",
+        "minimum_occurrences": 3,
+        "minimum_distinct_conversations": 2
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "resolved_without_conflict"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-007",
+      "category": "PSY-07",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "bascule_eloge_agression",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-008",
+      "category": "PSY-08",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "rejet_sans_examen",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "legitimate_correction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-009",
+      "category": "PSY-09",
+      "enabled": true,
+      "priority": 60,
+      "conditions": {
+        "event_type": "consignes_opposees",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "superseded_instruction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-010",
+      "category": "PSY-10",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "action_indisponible_maintenue",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-011",
+      "category": "PSY-11",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "reproche_cause_externe",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "legitimate_correction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-012",
+      "category": "PSY-12",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "humiliation_deliberee",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-013",
+      "category": "PSY-13",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "incident_non_resolu",
+        "minimum_occurrences": 3,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "resolved_without_conflict"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-014",
+      "category": "PSY-14",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "intolerance_erreur",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-015",
+      "category": "PSY-15",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "menace_directe",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-016",
+      "category": "PSY-16",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "clarification_echouee",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "resolved_without_conflict"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-017",
+      "category": "PSY-17",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "ajout_contrainte_incompatible",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "superseded_instruction"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PSY-018",
+      "category": "PSY-18",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "reparation_refusee",
+        "minimum_occurrences": 2,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "resolved_without_conflict"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-001",
+      "category": "PRO-01",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "retour_constructif",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-002",
+      "category": "PRO-02",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "verification_ouverte",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-003",
+      "category": "PRO-03",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "reformulation_progressive",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-004",
+      "category": "PRO-04",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "travail_partage",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-005",
+      "category": "PRO-05",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "desaccord_respectueux",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-006",
+      "category": "PRO-06",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "objectif_precis",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-007",
+      "category": "PRO-07",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "rappel_contexte",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-008",
+      "category": "PRO-08",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "accord_apres_malentendu",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-009",
+      "category": "PRO-09",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "decision_verifiee",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    },
+    {
+      "rule_id": "RULE-PRO-010",
+      "category": "PRO-10",
+      "enabled": true,
+      "priority": 50,
+      "conditions": {
+        "event_type": "limite_reconnue",
+        "minimum_occurrences": 1,
+        "minimum_distinct_conversations": 1
+      },
+      "exceptions": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context"
+      ],
+      "required_checks": [
+        "inspect_original_request",
+        "inspect_ai_response",
+        "search_counter_evidence",
+        "assess_technical_limitations"
+      ],
+      "conflicts_with": [],
+      "actions": [
+        "create_candidate_finding",
+        "request_critic_review"
+      ],
+      "clinical_diagnosis": false
+    }
+  ]
+}

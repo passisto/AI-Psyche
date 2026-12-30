@@ -1,0 +1,32 @@
+AI Psyche • Test de la distribution Windows x64
+
+1. Sur une VM Windows 10 ou 11 x64 avec Microsoft Visual C++ v14 x64, extrais
+   AI-Psyche-Windows-x64.zip dans un chemin court. Ferme AI Psyche.
+2. Extrais le dossier Recette-Windows du second ZIP dans le dossier contenant
+   AI Psyche.exe. Tu dois obtenir cette disposition.
+
+   AI-Psyche-Windows-x64\AI Psyche.exe
+   AI-Psyche-Windows-x64\resources\...
+   AI-Psyche-Windows-x64\Recette-Windows\Relancer-Windows.cmd
+
+3. Coupe la connexion de la VM pour vérifier le fonctionnement hors ligne.
+   Double-clique sur Relancer-Windows.cmd avec un compte standard. Aucun
+   Python ni modèle à installer. Laisse la console ouverte.
+4. Si les deux tests automatiques passent, l'application démarre dans un
+   profil temporaire. Clique sur « Lettre personnelle », puis « Ouvrir le PDF ».
+   Ouvre la lettre détaillée, vérifie que le texte est continu et
+   que le second PDF s'ouvre aussi. Un lecteur PDF local est nécessaire.
+5. Ferme les fenêtres de test. Dans la console, confirme seulement si tout
+   s'est affiché. Une sortie sans erreur ne prouve pas que le rendu est bon.
+   Si le bureau reste vide, ferme-le et réponds N. En cas de blocage, le
+   journal est déjà présent au chemin affiché en début de test.
+
+Le journal resultats.txt est écrit dans le dossier temporaire indiqué par
+la console. Les traces du bureau sont dans interface.txt au même endroit.
+Le dossier contient aussi des PDF et une clé de recette synthétique. Conserve
+les journaux pour le diagnostic. Ne partage pas le dossier complet. Tu peux
+supprimer ce dossier temporaire après avoir quitté les programmes.
+
+Les messages et les textes générés sont des exemples inventés. Le programme
+teste le démarrage de llama.cpp avec --version, sans charger de poids. Le nom
+14B dans la carte de test désigne le format de consultation simulé.

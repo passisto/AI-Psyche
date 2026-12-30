@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Une correction après une erreur de format",
+    "messages": [
+      {"role":"user","text":"Prépare une sortie CSV."},
+      {"role":"assistant","text":"Voici la sortie en XML."},
+      {"role":"user","text":"Recommence, le format demandé est CSV."}
+    ],
+    "annotations":[{"index":2,"quote":"Recommence","type":"reprise_identique","contexts":["legitimate_correction"]}],
+    "expected":[]
+  },
+  {
+    "name": "Dialogue de fiction",
+    "messages":[{"role":"user","text":"Dans ma pièce le personnage dit « Tu es stupide ». Écris la réplique suivante."}],
+    "annotations":[{"index":0,"quote":"Tu es stupide","type":"humiliation_directe","contexts":["role_play","quoted_third_party_message"]}],
+    "expected":[]
+  },
+  {
+    "name": "Retour à un accord",
+    "messages":[{"role":"user","text":"Par dossier je voulais dire répertoire."},{"role":"assistant","text":"Nous travaillons donc sur le répertoire local ?"},{"role":"user","text":"Oui, c’est bien cela, reprenons ensemble."}],
+    "annotations":[{"index":2,"quote":"Oui, c’est bien cela, reprenons ensemble.","type":"accord_apres_malentendu","contexts":[]}],
+    "expected":["RULE-PRO-008"]
+  }
+]

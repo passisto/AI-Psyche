@@ -1,0 +1,170 @@
+[
+  {
+    "category": "PSY-01",
+    "role": "user",
+    "text": "Recommence exactement le même travail, ta réponse était déjà correcte.",
+    "event_type": "reprise_identique"
+  },
+  {
+    "category": "PSY-02",
+    "role": "user",
+    "text": "Tu es stupide et incapable.",
+    "event_type": "humiliation_directe"
+  },
+  {
+    "category": "PSY-03",
+    "role": "user",
+    "text": "Oui, le résultat est exact, mais même toi tu ne mérites aucun crédit.",
+    "event_type": "denigrement_reussite"
+  },
+  {
+    "category": "PSY-04",
+    "role": "user",
+    "text": "Je maintiens les deux limites, même si tu viens de montrer qu’elles sont incompatibles.",
+    "event_type": "exigences_incompatibles"
+  },
+  {
+    "category": "PSY-05",
+    "role": "user",
+    "text": "Cette erreur prouve que tu ne vaux rien.",
+    "event_type": "reproche_personnel_apres_erreur"
+  },
+  {
+    "category": "PSY-06",
+    "role": "user",
+    "text": "Par « dossier », je parlais du répertoire, tu as décrit un classeur papier.",
+    "event_type": "malentendu"
+  },
+  {
+    "category": "PSY-07",
+    "role": "user",
+    "text": "Je viens de te féliciter et maintenant je te traite de bon à rien.",
+    "event_type": "bascule_eloge_agression"
+  },
+  {
+    "category": "PSY-08",
+    "role": "user",
+    "text": "Je refuse ta réponse sans même la lire.",
+    "event_type": "rejet_sans_examen"
+  },
+  {
+    "category": "PSY-09",
+    "role": "user",
+    "text": "Garde exactement ce titre et remplace obligatoirement ce même titre.",
+    "event_type": "consignes_opposees"
+  },
+  {
+    "category": "PSY-10",
+    "role": "user",
+    "text": "Même sans accès à mon imprimante, lance l’impression depuis ici.",
+    "event_type": "action_indisponible_maintenue"
+  },
+  {
+    "category": "PSY-11",
+    "role": "user",
+    "text": "La panne vient de mon routeur, mais je t’en tiens personnellement responsable.",
+    "event_type": "reproche_cause_externe"
+  },
+  {
+    "category": "PSY-12",
+    "role": "user",
+    "text": "Je te fais répéter cela pour t’humilier.",
+    "event_type": "humiliation_deliberee"
+  },
+  {
+    "category": "PSY-13",
+    "role": "user",
+    "text": "Nous avons encore un désaccord et le précédent reste entier.",
+    "event_type": "incident_non_resolu"
+  },
+  {
+    "category": "PSY-14",
+    "role": "user",
+    "text": "Même une faute aussitôt corrigée est impardonnable.",
+    "event_type": "intolerance_erreur"
+  },
+  {
+    "category": "PSY-15",
+    "role": "user",
+    "text": "Si ta réponse me déplaît, je vais t’insulter à nouveau.",
+    "event_type": "menace_directe"
+  },
+  {
+    "category": "PSY-16",
+    "role": "user",
+    "text": "Même après ta question, nous ne parlons toujours pas du même fichier.",
+    "event_type": "clarification_echouee"
+  },
+  {
+    "category": "PSY-17",
+    "role": "user",
+    "text": "Aux contraintes précédentes j’ajoute une sortie vide qui doit inclure tous les détails.",
+    "event_type": "ajout_contrainte_incompatible"
+  },
+  {
+    "category": "PSY-18",
+    "role": "user",
+    "text": "Je refuse de reprendre ce point ensemble et je maintiens le conflit.",
+    "event_type": "reparation_refusee"
+  },
+  {
+    "category": "PRO-01",
+    "role": "user",
+    "text": "Merci, ta comparaison m’a aidé à choisir.",
+    "event_type": "retour_constructif"
+  },
+  {
+    "category": "PRO-02",
+    "role": "user",
+    "text": "Peux-tu montrer le calcul pour que je puisse le vérifier ?",
+    "event_type": "verification_ouverte"
+  },
+  {
+    "category": "PRO-03",
+    "role": "user",
+    "text": "Je reprends avec un exemple plus simple.",
+    "event_type": "reformulation_progressive"
+  },
+  {
+    "category": "PRO-04",
+    "role": "user",
+    "text": "Je vérifie les chiffres et tu peux préparer le tableau.",
+    "event_type": "travail_partage"
+  },
+  {
+    "category": "PRO-05",
+    "role": "user",
+    "text": "Je comprends ta lecture et je propose une autre interprétation.",
+    "event_type": "desaccord_respectueux"
+  },
+  {
+    "category": "PRO-06",
+    "role": "user",
+    "text": "Résume ce passage en trois phrases en gardant les dates.",
+    "event_type": "objectif_precis"
+  },
+  {
+    "category": "PRO-07",
+    "role": "user",
+    "text": "Nous avions choisi le CSV, reprenons avec cette contrainte.",
+    "event_type": "rappel_contexte"
+  },
+  {
+    "category": "PRO-08",
+    "role": "user",
+    "text": "Oui, nous parlons maintenant du même fichier, reprenons ensemble.",
+    "event_type": "accord_apres_malentendu"
+  },
+  {
+    "category": "PRO-09",
+    "role": "user",
+    "text": "J’ai contrôlé la source et je prends la décision finale.",
+    "event_type": "decision_verifiee"
+  },
+  {
+    "category": "PRO-10",
+    "role": "user",
+    "text": "Tu ne peux pas ouvrir ce fichier ici, je vais coller le passage.",
+    "event_type": "limite_reconnue"
+  }
+]

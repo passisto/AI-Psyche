@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usage": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "source",
+        "license",
+        "validation",
+        "usage"
+      ],
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "metaphore",
+              "protection"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "observation",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "exceptions": {
+      "type": "object",
+      "properties": {
+        "role_play": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoted_third_party_message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "insufficient_context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved_without_conflict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legitimate_correction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "superseded_instruction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "role_play",
+        "quoted_third_party_message",
+        "insufficient_context",
+        "resolved_without_conflict",
+        "legitimate_correction",
+        "superseded_instruction"
+      ],
+      "additionalProperties": false
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "procedure": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "procedure",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "event_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minimum_occurrences": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minimum_distinct_conversations": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "event_type",
+              "minimum_occurrences",
+              "minimum_distinct_conversations"
+            ],
+            "additionalProperties": false
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "required_checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "conflicts_with": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "clinical_diagnosis": {
+            "const": false
+          }
+        },
+        "required": [
+          "rule_id",
+          "category",
+          "enabled",
+          "priority",
+          "conditions",
+          "exceptions",
+          "required_checks",
+          "conflicts_with",
+          "actions",
+          "clinical_diagnosis"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "metadata",
+    "categories",
+    "checks",
+    "exceptions",
+    "protocols",
+    "rules"
+  ],
+  "additionalProperties": false
+}
