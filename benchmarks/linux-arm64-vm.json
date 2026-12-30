@@ -1,0 +1,33 @@
+{
+  "workload": "French short and detailed letters",
+  "runs": 1,
+  "host": "Apple M5",
+  "guest": {
+    "os": "Debian ARM64",
+    "vcpus": 8,
+    "allocated_ram_mib": 18944,
+    "python_and_importer": "x86-64 via Rosetta",
+    "inference": "ARM64 CPU only"
+  },
+  "model_filename": "Qwen3-30B-A3B-Instruct-2507-IQ4_XS.gguf",
+  "runtime": "llama.cpp b13171 / llama-completion",
+  "context_limit_tokens": 12288,
+  "seed": 42,
+  "timing_scope": "Wall time per process including startup, model loading and prompt processing",
+  "output_count_method": "Retokenized saved JSON with the same GGUF, no BOS, no special token parsing",
+  "drafting": {
+    "temperature": 0.28,
+    "seconds": 340.08,
+    "retokenized_output_tokens": 1439,
+    "estimated_output_tokens_per_second": 4.23
+  },
+  "proofreading": {
+    "temperature": 0,
+    "seconds": 115.62,
+    "retokenized_output_tokens": 156
+  },
+  "combined_model_seconds": 455.70,
+  "raw_decode_tokens_per_second": null,
+  "final_validation": "rejected",
+  "pdfs_delivered_by_pipeline": 0
+}

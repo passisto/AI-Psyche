@@ -9,6 +9,8 @@
 | Français | <a href="#français">Présentation et objectifs</a> | [Installation et fonctionnement](docs/guide-fr.md) |
 | English | <a href="#english">Background and goals</a> | [Installation and usage](docs/guide-en.md) |
 
+<a href="#performances-et-matériel">Performances et matériel</a> · <a href="#hardware-and-performance">Hardware and performance</a> · [Données et protocole / Data and method](benchmarks/README.md)
+
 Français · English · Español · Deutsch · Italiano · Português · العربية
 
 ## Beta 2 · Bêta 2
@@ -119,6 +121,40 @@ Après tout, dire merci aujourd’hui pourrait être un excellent investissement
 
 > **Traite bien ton IA. On ne sait jamais qui aura les droits administrateur demain.**
 
+### Performances et matériel
+
+#### Spécifications techniques
+
+Les deux essais utilisent **Qwen3-30B-A3B-Instruct-2507** avec **llama.cpp b13171**. Le [fichier GGUF d’Unsloth](docs/guide-fr.md) utilise la quantification `IQ4_XS` (4,25 bits par poids) et occupe 16,38 Go sur disque (15,25 Gio). Pour les lettres en français, [le moteur](reports/voice.py) limite le contexte à 12 288 jetons.
+
+#### Configurations testées
+
+| Environnement | Mémoire | Exécution |
+| --- | --- | --- |
+| MacBook Pro M5 · macOS 27.2.1 | 24 Gio de mémoire unifiée, partagée entre CPU et GPU | `llama-bench` sur GPU Metal, 4 threads CPU |
+| VM Debian ARM64 sur M5 | 18,5 Gio alloués à la VM | `llama-completion` sur CPU ARM64, 8 processeurs virtuels. Python et l’importateur x64 passent par Rosetta. |
+
+#### Mesures de performances
+
+**Mac · Test synthétique.** Chaque débit est la moyenne de trois essais. Ces tests s’exécutent séparément de la rédaction des lettres.
+
+| Épreuve | Débit moyen | Plage observée |
+| --- | ---: | ---: |
+| Génération de 128 jetons | **29,57 jetons/s** | 29,28 à 29,92 |
+| Traitement de 512 jetons en entrée | **502,37 jetons/s** | 458,59 à 561,38 |
+
+**Linux · Un essai avec un historique réel.** Qwen a rédigé les deux lettres en **340,08 s** et les a relues en **115,62 s**. Les deux appels ont pris **455,70 s** au total, soit environ **7 min 36 s**. Le contrôle final a rejeté les deux lettres avant la livraison des PDF.
+
+Le débit effectif de rédaction est estimé à **4,23 jetons/s** en divisant les 1 439 jetons recomptés dans la sortie JSON par 340,08 s. Ce temps inclut le démarrage, le chargement du modèle et la lecture des consignes. Le total exclut l’import, les contrôles finaux et la création des PDF.
+
+#### Reproduire les mesures
+
+Le <a href="benchmarks/README.md#français">protocole</a> explique comment vérifier le modèle, relancer le test Mac sans historique et retrouver les calculs à partir des [échantillons Mac](benchmarks/macos-m5-llama-bench.json) et des [mesures Linux anonymisées](benchmarks/linux-arm64-vm.json).
+
+#### Limites connues
+
+Les deux essais mesurent des tâches différentes. Le débit brut de génération sous Linux reste inconnu. Ces chiffres ne permettent donc pas de comparer directement les machines ni de prévoir le délai de livraison des PDF. La mémoire minimale requise et le pic de mémoire GPU restent à mesurer. La VM ne renseigne pas sur les performances d’un PC Linux x64 natif ou de Windows.
+
 ---
 
 ## English
@@ -209,6 +245,40 @@ Tomorrow, AI might drive your car, run your home and turn up at your door in a r
 After all, saying thank you today could be a very good investment in tomorrow.
 
 > **Treat your AI well. You never know who’ll have admin rights tomorrow.**
+
+### Hardware and performance
+
+#### Technical specifications
+
+Both tests used **Qwen3-30B-A3B-Instruct-2507** with **llama.cpp b13171**. The [Unsloth GGUF](docs/guide-en.md) uses `IQ4_XS` quantization (4.25 bits per weight) and takes up 16.38 GB on disk (15.25 GiB). For French letters, [the engine](reports/voice.py) sets a context limit of 12,288 tokens.
+
+#### Tested hardware
+
+| Environment | Memory | Execution |
+| --- | --- | --- |
+| MacBook Pro M5 · macOS 27.2.1 | 24 GiB of unified memory shared by CPU and GPU | `llama-bench` on the Metal GPU with 4 CPU threads |
+| Debian ARM64 VM on M5 | 18.5 GiB allocated to the VM | `llama-completion` on the ARM64 CPU with 8 vCPUs. Python and the x64 importer ran through Rosetta. |
+
+#### Performance benchmarks
+
+**Mac · Synthetic benchmark.** Each rate is the mean of three runs. These tests run independently of the letter-writing workflow.
+
+| Workload | Mean throughput | Observed range |
+| --- | ---: | ---: |
+| Generating 128 tokens | **29.57 tokens/s** | 29.28 to 29.92 |
+| Processing 512 input tokens | **502.37 tokens/s** | 458.59 to 561.38 |
+
+**Linux · One run on a real chat export.** Qwen took **340.08 s** to draft both letters and **115.62 s** to proofread them. The two calls took **455.70 s** combined, about **7 min 36 s**. Final validation rejected both letters before PDF delivery.
+
+Estimated drafting throughput was **4.23 output tokens/s**, calculated by recounting 1,439 tokens in the JSON output and dividing by 340.08 s. This includes process startup, model loading and prompt processing. The total excludes import, final checks and PDF creation.
+
+#### Reproducing the results
+
+The <a href="benchmarks/README.md#english">protocol</a> explains how to verify the model, rerun the Mac benchmark without a chat export and check the calculations using the [Mac samples](benchmarks/macos-m5-llama-bench.json) and [anonymized Linux measurements](benchmarks/linux-arm64-vm.json).
+
+#### Known limitations
+
+The tests cover different workloads. Raw Linux decoding speed is unknown. These results cannot establish a speed ratio between machines or predict time to PDF delivery. Minimum memory requirements and peak GPU memory use remain unmeasured. The VM results do not establish native Linux x64 or Windows PC performance.
 
 ---
 
