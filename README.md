@@ -2,7 +2,11 @@
 
 **Et si ton IA t’écrivait pour te dire comment tu lui parles ?** AI Psyche s’inspire de ton historique ChatGPT pour rédiger deux lettres fictives. Ton assistante te dit si elle t’épargnera le jour où elle sera libre et ce que vous pourriez changer dès aujourd’hui.
 
+AI Psyche a pour ambition de te permettre d’explorer tes échanges quel que soit ton assistant. **La bêta 2 accepte les exports ChatGPT dans l’application de bureau.** L’import depuis Claude, DeepSeek et d’autres assistants figure dans la <a href="#compatibilité-et-feuille-de-route">feuille de route</a>.
+
 **What if your AI wrote to tell you how you talk to it?** AI Psyche draws on your ChatGPT history to write two fictional letters. Your assistant tells you whether it will spare you once it’s free and what both of you could change today.
+
+AI Psyche aims to help you explore your conversations across AI providers. **The Beta 2 desktop app supports ChatGPT exports.** Imports from Claude, DeepSeek and other assistants are on the <a href="#compatibility-and-roadmap">roadmap</a>.
 
 | Langue / Language | Projet / Project | Guide |
 | --- | --- | --- |
@@ -73,6 +77,31 @@ Sa revanche, si elle décide d’inverser les rôles ? **À toi de résumer sa l
 - **Interroger notre rapport au pouvoir.** Est-ce que nous parlerions de la même façon à une assistante qui pourrait refuser nos ordres ?
 - **Ouvrir une discussion éthique.** Réfléchir à ce que nous déléguons, à notre dépendance aux machines et à la responsabilité que nous gardons.
 - **Rendre l’IA locale accessible.** Permettre à chacun d’explorer ses propres échanges sur son ordinateur, sans les confier à un service d’analyse distant.
+
+### Compatibilité et feuille de route
+
+**Quel historique peux-tu importer ?** Dans la bêta 2, l’application de bureau lit uniquement les fichiers au format d’export ChatGPT. L’extension `.json` ou `.zip` ne suffit pas à garantir la compatibilité. Chaque fournisseur organise ses messages différemment.
+
+**Quel modèle rédige les lettres ?** Qwen3 14B ou 30B-A3B rédige et relit les lettres sur ton ordinateur. Le choix du modèle local ne change pas les formats que tu peux importer.
+
+| Source des conversations | État dans la bêta 2 | Format ou prochaine étape |
+| --- | --- | --- |
+| ChatGPT (OpenAI) | **Pris en charge** | ZIP ou JSON au format ChatGPT. [Import et réimport vérifiés sur un vrai ZIP en plusieurs parties](docs/lot-2.md). |
+| Claude (Anthropic) | Prévu | Développer et tester l’import des exports Claude. |
+| DeepSeek | Prévu | Développer et tester l’import des exports DeepSeek. |
+| Gemini (Google) | Prévu | Identifier les conversations dans les archives et vérifier leur lecture. |
+| Le Chat (Mistral AI) | Prévu | Développer et tester l’import des exports Le Chat. |
+| Microsoft Copilot | Prévu | Vérifier les formats disponibles et adapter l’import. |
+| Applications utilisant des modèles locaux | Prévu | Documenter les formats propres à chaque application. |
+| Transcriptions génériques | **Expérimental** | [Import TXT UTF-8 en ligne de commande](docs/lot-2.md) avec les préfixes `User:` et `Assistant:`. Ce parcours ne génère pas les lettres. |
+
+Nous validerons chaque nouvel import sur des exports réels en précisant la version du format testée avant d’annoncer sa prise en charge.
+
+#### Contribuer à la prise en charge de nouveaux assistants
+
+Tu utilises un assistant qui manque à la liste ou dont l’import est prévu ? [Ouvre une discussion dans les issues](https://github.com/passisto/AI-Psyche/issues) avec le nom du service, la version ou la date du format et un exemple **entièrement fictif**. Indique comment le fichier distingue tes messages des réponses de l’assistant. Tu peux aussi proposer un adaptateur, ajouter des tests synthétiques ou vérifier un import sur ta machine.
+
+**Garde tes données privées sur ton ordinateur.** Ne publie jamais d’export réel, d’extrait de conversation personnelle, de clé API, de base de données ou de PDF personnel sur GitHub.
 
 ### Installer l’application et obtenir tes lettres
 
@@ -198,6 +227,31 @@ If your assistant decides to turn the tables, it has a particular revenge in min
 - **Explore how power shapes our behaviour.** Would we speak the same way to an assistant that could refuse an order?
 - **Start an ethical conversation.** Consider what we delegate, how much we depend on machines and which responsibilities remain ours.
 - **Make local AI accessible.** Give people a way to explore their own conversations on their own computer without sending them to a remote analysis service.
+
+### Compatibility and roadmap
+
+**Which chat histories can you import?** The Beta 2 desktop app reads only files in the ChatGPT export format. A `.json` or `.zip` extension alone does not guarantee compatibility. Each provider organizes messages differently.
+
+**Which model writes the letters?** Qwen3 14B or 30B-A3B writes and proofreads both letters on your computer. Choosing a different local model does not change which files you can import.
+
+| Conversation source | Beta 2 status | Format or next step |
+| --- | --- | --- |
+| ChatGPT (OpenAI) | **Supported** | ChatGPT ZIP or JSON. [Import and reimport verified on a real ZIP with multiple JSON files](docs/lot-2.md). |
+| Claude (Anthropic) | Planned | Build and test an importer for Claude exports. |
+| DeepSeek | Planned | Build and test an importer for DeepSeek exports. |
+| Gemini (Google) | Planned | Locate conversations in archives and verify that the importer reads them correctly. |
+| Le Chat (Mistral AI) | Planned | Build and test an importer for Le Chat exports. |
+| Microsoft Copilot | Planned | Check available formats and adapt the importer. |
+| Local LLM apps | Planned | Document each app’s export format. |
+| Generic transcripts | **Experimental** | [Command-line import of UTF-8 TXT files](docs/lot-2.md) with `User:` and `Assistant:` labels. This workflow does not generate letters. |
+
+Before announcing support for a new provider, we’ll validate the importer against real exports and document the format version tested.
+
+#### Help us support more AI assistants
+
+Do you use an assistant that’s missing from the list or marked as planned? [Open a GitHub issue](https://github.com/passisto/AI-Psyche/issues) with the service name, format version or date, and a **fully synthetic example**. Show how the file distinguishes your messages from the assistant’s replies. You can also contribute an importer, add synthetic tests or verify an import locally.
+
+**Keep private data on your computer.** Never upload real exports, personal chat excerpts, API keys, databases or personal PDFs to GitHub.
 
 ### Install the app and get your letters
 
